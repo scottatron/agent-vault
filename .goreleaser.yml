@@ -120,6 +120,7 @@ docker_manifests:
       - "ghcr.io/scottatron/agent-vault:{{ .Version }}-arm64"
 
   - name_template: "ghcr.io/scottatron/agent-vault:latest"
+    skip_push: auto  # don't move :latest on prerelease tags (e.g. -rc.1)
     image_templates:
       - "ghcr.io/scottatron/agent-vault:{{ .Version }}-amd64"
       - "ghcr.io/scottatron/agent-vault:{{ .Version }}-arm64"
