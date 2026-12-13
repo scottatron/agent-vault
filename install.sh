@@ -2,16 +2,16 @@
 set -e
 
 # Agent Vault installer
-# Usage: curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL https://get.agent-vault.dev | sh
+# Usage: curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/scottatron/agent-vault/main/install.sh | sh
 #
 # Supports: macOS (Intel + Apple Silicon), Linux (amd64 + arm64)
 # Works for both fresh install and upgrade.
 #
 # Privacy: on successful install, sends an anonymous ping with OS, arch,
 # and version only — no identifiers, no IP retention. Opt out with:
-#   curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL https://get.agent-vault.dev | AGENT_VAULT_NO_TELEMETRY=1 sh
+#   curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/scottatron/agent-vault/main/install.sh | AGENT_VAULT_NO_TELEMETRY=1 sh
 
-REPO="Infisical/agent-vault"
+REPO="scottatron/agent-vault"
 INSTALL_DIR="/usr/local/bin"
 DATA_DIR="$HOME/.agent-vault"
 PID_FILE="$DATA_DIR/agent-vault.pid"
