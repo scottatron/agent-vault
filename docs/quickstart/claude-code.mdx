@@ -49,7 +49,7 @@ Install the Agent Vault CLI on the host or in the container image where Claude C
     Add the `agent-vault` binary to the image where Claude Code runs.
 
     ```dockerfile
-    COPY --from=infisical/agent-vault:latest /usr/local/bin/agent-vault /usr/local/bin/agent-vault
+    COPY --from=ghcr.io/scottatron/agent-vault:latest /usr/local/bin/agent-vault /usr/local/bin/agent-vault
     ```
 
     ### 2. Set the entrypoint

@@ -201,7 +201,7 @@ Every command in this section runs on `av-broker` until you exit.
 <Step title="Install Agent Vault">
 
 ```bash
-curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL https://get.agent-vault.dev | sh
+curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/scottatron/agent-vault/main/install.sh | sh
 ```
 
 The script detects your architecture, verifies the signed release, and drops the binary at `/usr/local/bin/agent-vault`.
@@ -348,7 +348,7 @@ In a **fresh terminal on your laptop** (leave the SSH tunnel to `av-broker` runn
 
 ```bash
 ssh -i ~/.ssh/digital-ocean-1 root@<openclaw-box-public-ip>
-curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL https://get.agent-vault.dev | sh
+curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/scottatron/agent-vault/main/install.sh | sh
 ```
 
 On this box the Agent Vault CLI is a client wrapper; no server runs here.

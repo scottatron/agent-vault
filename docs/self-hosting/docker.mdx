@@ -32,7 +32,7 @@ docker run -it -p 14321:14321 -p 14322:14322 \
   -v agent-vault-data:/data \
   -e AGENT_VAULT_MASTER_PASSWORD=your-password \
   -e AGENT_VAULT_ADDR=https://agent-vault.example.com \
-  infisical/agent-vault
+  ghcr.io/scottatron/agent-vault
 ```
 
 Omit `AGENT_VAULT_MASTER_PASSWORD` for **passwordless mode** — the DEK is stored unwrapped, relying on volume access controls for security.
@@ -64,7 +64,7 @@ See [transparent proxy setup](/self-hosting/local#transparent-proxy) for install
 ```yaml docker-compose.yml
 services:
   agent-vault:
-    image: infisical/agent-vault
+    image: ghcr.io/scottatron/agent-vault
     ports:
       - "14321:14321"
       - "14322:14322"
@@ -109,7 +109,7 @@ For production deployments, or when running multiple instances behind a load bal
 docker run -it -p 14321:14321 -p 14322:14322 \
   -e DATABASE_URL=postgres://user:password@db:5432/agentvault \
   -e AGENT_VAULT_MASTER_PASSWORD=your-password \
-  infisical/agent-vault
+  ghcr.io/scottatron/agent-vault
 ```
 
 See the [PostgreSQL guide](/self-hosting/postgres) for a full Docker Compose example with multiple replicas, migration steps, and architecture notes.

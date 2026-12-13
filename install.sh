@@ -2,16 +2,12 @@
 set -e
 
 # Agent Vault installer
-# Usage: curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL https://get.agent-vault.dev | sh
+# Usage: curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/scottatron/agent-vault/main/install.sh | sh
 #
 # Supports: macOS (Intel + Apple Silicon), Linux (amd64 + arm64)
 # Works for both fresh install and upgrade.
-#
-# Privacy: on successful install, sends an anonymous ping with OS, arch,
-# and version only — no identifiers, no IP retention. Opt out with:
-#   curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL https://get.agent-vault.dev | AGENT_VAULT_NO_TELEMETRY=1 sh
 
-REPO="Infisical/agent-vault"
+REPO="scottatron/agent-vault"
 INSTALL_DIR="/usr/local/bin"
 DATA_DIR="$HOME/.agent-vault"
 PID_FILE="$DATA_DIR/agent-vault.pid"
@@ -187,17 +183,6 @@ main() {
         info "The server was stopped for the upgrade."
         info "Run 'agent-vault server' to start it again."
         info "Database migrations (if any) will run automatically on startup."
-    fi
-
-    # Anonymous completion beacon. No PII, no identifiers.
-    # Opt out: AGENT_VAULT_NO_TELEMETRY=1
-    if [ -z "$AGENT_VAULT_NO_TELEMETRY" ]; then
-        EVENT="install"
-        if [ -n "$EXISTING_VERSION" ] && [ "$EXISTING_VERSION" != "unknown" ]; then
-            EVENT="upgrade"
-        fi
-        # shellcheck disable=SC2086 # CURL_HARDEN is a flag list — word-splitting is intentional
-        curl $CURL_HARDEN -fsS -m 3 "https://get.agent-vault.dev/ok?os=${OS}&arch=${ARCH}&v=${LATEST}&event=${EVENT}" >/dev/null 2>&1 || true
     fi
 }
 

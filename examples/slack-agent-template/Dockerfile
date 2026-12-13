@@ -7,7 +7,7 @@ COPY src ./src
 RUN npm run build
 
 FROM --platform=linux/amd64 node:22-slim
-COPY --from=infisical/agent-vault:latest /usr/local/bin/agent-vault /usr/local/bin/agent-vault
+COPY --from=ghcr.io/scottatron/agent-vault:latest /usr/local/bin/agent-vault /usr/local/bin/agent-vault
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm install --omit=dev

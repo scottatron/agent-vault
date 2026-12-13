@@ -151,7 +151,7 @@ spec:
     spec:
       containers:
         - name: agent-vault
-          image: infisical/agent-vault:latest
+          image: ghcr.io/scottatron/agent-vault:latest
           ports:
             - name: api
               containerPort: 14321
@@ -240,7 +240,7 @@ services:
       retries: 5
 
   agent-vault-1:
-    image: infisical/agent-vault
+    image: ghcr.io/scottatron/agent-vault
     ports:
       - "14321:14321"
       - "14322:14322"
@@ -252,7 +252,7 @@ services:
         condition: service_healthy
 
   agent-vault-2:
-    image: infisical/agent-vault
+    image: ghcr.io/scottatron/agent-vault
     ports:
       - "14323:14321"
       - "14324:14322"

@@ -1,6 +1,6 @@
 # Agent Vault TypeScript SDK
 
-The official TypeScript SDK for [Agent Vault](https://github.com/Infisical/agent-vault), an open-source credential brokerage layer for AI agents. Agent Vault sits between development agents and target services, proxying requests and injecting credentials so agents never see raw keys or tokens.
+The official TypeScript SDK for [Agent Vault](https://github.com/scottatron/agent-vault), an open-source credential brokerage layer for AI agents. Agent Vault sits between development agents and target services, proxying requests and injecting credentials so agents never see raw keys or tokens.
 
 ## Installation
 
