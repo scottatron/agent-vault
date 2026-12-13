@@ -624,8 +624,8 @@ function AddAgentButton({
 type InstallTab = "shell" | "docker";
 
 const INSTALL_SNIPPETS: Record<InstallTab, string> = {
-  shell: "curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL https://get.agent-vault.dev | sh",
-  docker: "COPY --from=infisical/agent-vault:latest /usr/local/bin/agent-vault /usr/local/bin/agent-vault",
+  shell: "curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/scottatron/agent-vault/main/install.sh | sh",
+  docker: "COPY --from=ghcr.io/scottatron/agent-vault:latest /usr/local/bin/agent-vault /usr/local/bin/agent-vault",
 };
 
 const RUN_SNIPPETS: Record<InstallTab, string> = {

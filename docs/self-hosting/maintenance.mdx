@@ -44,9 +44,9 @@ cosign verify-blob \
     Pull the latest image and recreate the container. Data is preserved on the named volume.
 
     ```bash
-    docker pull infisical/agent-vault:latest
+    docker pull ghcr.io/scottatron/agent-vault:latest
     docker stop agent-vault && docker rm agent-vault
-    docker run -it -p 14321:14321 -v agent-vault-data:/data infisical/agent-vault
+    docker run -it -p 14321:14321 -v agent-vault-data:/data ghcr.io/scottatron/agent-vault
     ```
   </Tab>
   <Tab title="From source">

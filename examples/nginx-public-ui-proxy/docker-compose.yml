@@ -1,6 +1,6 @@
 services:
   agent-vault:
-    image: infisical/agent-vault:latest
+    image: ghcr.io/scottatron/agent-vault:latest
     environment:
       AGENT_VAULT_MASTER_PASSWORD: changeme-for-local-testing
       # Public URL the user hits — drives av_session Secure flag and email links.

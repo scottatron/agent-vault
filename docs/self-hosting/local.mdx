@@ -16,10 +16,6 @@ Auto-detects your OS and architecture, downloads the latest release, and install
 
 Supports macOS (Intel + Apple Silicon) and Linux (x86\_64 + ARM64).
 
-<Note>
-  The install script sends an anonymous beacon (OS, architecture, version). Set `AGENT_VAULT_NO_TELEMETRY=1` in front of `sh` to opt out.
-</Note>
-
 Verify the installation:
 
 ```bash
@@ -31,7 +27,7 @@ agent-vault --help
 **Prerequisites**: [Go 1.26.10+](https://go.dev/dl/), [Node.js 22+](https://nodejs.org/)
 
 ```bash
-git clone https://github.com/Infisical/agent-vault.git
+git clone https://github.com/scottatron/agent-vault.git
 cd agent-vault
 make build
 sudo mv agent-vault /usr/local/bin/

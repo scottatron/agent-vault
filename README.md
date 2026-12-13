@@ -97,7 +97,7 @@ You can configure Agent Vault to broker credentials for an AI agents in just a f
 1. [Install](https://docs.agent-vault.dev/installation) and start an Agent Vault server. You can run the script below to Install Agent Vault, supporting macOS (Intel + Apple Silicon) and Linux (x86_64 + ARM64):
 
 ```bash
-curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL https://get.agent-vault.dev | sh
+curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/scottatron/agent-vault/main/install.sh | sh
 ```
 
 Start the Agent Vault server and set a master password for it (store it somewhere safe); the password is used as part of its [data encryption mechanism](https://docs.agent-vault.dev/learn/security) and is unset from the process after the initial read.
@@ -112,7 +112,7 @@ You can also deploy Agent Vault with Docker:
 ```bash
 docker run -it -p 14321:14321 -p 14322:14322 \
   -e AGENT_VAULT_MASTER_PASSWORD=your-password \
-  -v agent-vault-data:/data infisical/agent-vault
+  -v agent-vault-data:/data ghcr.io/scottatron/agent-vault
 ```
 
 The server starts the HTTP API on port `14321` and a transparent HTTP/HTTPS proxy on port `14322`; the same listener handles `CONNECT` for `https://` upstreams and absolute-form forward-proxy requests for `http://` upstreams.
@@ -136,7 +136,7 @@ ANTHROPIC_API_KEY=__anthropic_api_key__ // dummy key that will be substituted by
 5. [Install](https://docs.agent-vault.dev/installation) the Agent Vault CLI into your agent's environment and run the Agent Vault CLI with your agent to start proxying requests through Agent Vault.
 
 ```bash
-curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL https://get.agent-vault.dev | sh
+curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/scottatron/agent-vault/main/install.sh | sh
 ```
 
 ### Verifying downloaded release binaries
@@ -160,7 +160,7 @@ Alternatively, if your agent is running with Docker, you can install the Agent V
 
 ```dockerfile
 # Add this line to your existing Dockerfile alongside your agent or app setup.
-COPY --from=infisical/agent-vault:latest /usr/local/bin/agent-vault /usr/local/bin/agent-vault
+COPY --from=ghcr.io/scottatron/agent-vault:latest /usr/local/bin/agent-vault /usr/local/bin/agent-vault
 
 ...
 

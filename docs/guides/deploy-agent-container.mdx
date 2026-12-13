@@ -21,7 +21,7 @@ For local development, `agent-vault run` uses the on-disk admin session created 
 
 ```dockerfile
 FROM node:22-slim
-COPY --from=infisical/agent-vault:latest /usr/local/bin/agent-vault /usr/local/bin/agent-vault
+COPY --from=ghcr.io/scottatron/agent-vault:latest /usr/local/bin/agent-vault /usr/local/bin/agent-vault
 WORKDIR /app
 COPY . .
 RUN npm ci

@@ -53,7 +53,7 @@ Install the Agent Vault CLI on the host or in the container image where Hermes A
     Add the `agent-vault` binary to the image where Hermes Agent runs.
 
     ```dockerfile
-    COPY --from=infisical/agent-vault:latest /usr/local/bin/agent-vault /usr/local/bin/agent-vault
+    COPY --from=ghcr.io/scottatron/agent-vault:latest /usr/local/bin/agent-vault /usr/local/bin/agent-vault
     ```
 
     ### 2. Set the entrypoint
